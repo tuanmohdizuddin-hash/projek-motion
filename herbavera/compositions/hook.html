@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; }
+    #h-bg { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 30%, #17204a 0%, #0b1024 60%, #05070f 100%); }
+    .h-star { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #c9d2ff; }
+    #h-moon { position: absolute; left: 760px; top: 330px; width: 90px; height: 90px; border-radius: 50%;
+      box-shadow: -22px 8px 0 0 #f3e7b8; }
+    #h-title { position: absolute; left: 150px; top: 520px; width: 780px; color: #eef0ff;
+      font-weight: 800; font-size: 86px; line-height: 1.12; letter-spacing: -0.02em; }
+    #h-title .line { display: block; }
+    #h-title .w { display: inline-block; }
+    #h-title .dim { color: #8d96c4; }
+    #h-eye { position: absolute; left: 390px; top: 930px; width: 300px; height: 120px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="h-bg"></div>
+    <div class="h-star" style="left:180px;top:330px"></div>
+    <div class="h-star" style="left:320px;top:420px;width:4px;height:4px"></div>
+    <div class="h-star" style="left:560px;top:310px"></div>
+    <div class="h-star" style="left:640px;top:450px;width:4px;height:4px"></div>
+    <div class="h-star" style="left:880px;top:520px"></div>
+    <div class="h-star" style="left:240px;top:1180px;width:4px;height:4px"></div>
+    <div class="h-star" style="left:840px;top:1120px"></div>
+    <div id="h-moon"></div>
+
+    <h1 id="h-title">
+      <span class="line"><span class="w dim" id="h-w1">Malam tu…</span></span>
+      <span class="line"><span class="w" id="h-w2">saya</span> <span class="w" id="h-w3">pura-pura</span></span>
+      <span class="line"><span class="w" id="h-w4">tidur.</span></span>
+    </h1>
+
+    <svg id="h-eye" viewBox="0 0 300 120">
+      <path d="M40 40 Q150 110 260 40" fill="none" stroke="#c9d2ff" stroke-width="10" stroke-linecap="round" />
+      <path d="M70 62 L56 86 M110 76 L104 102 M150 80 L150 106 M190 76 L196 102 M230 62 L244 86"
+        stroke="#c9d2ff" stroke-width="7" stroke-linecap="round" />
+      <path id="h-tear" d="M226 70 Q238 92 226 100 Q214 92 226 70Z" fill="#7fb7ff" />
+    </svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // stars twinkle once each (finite, deterministic)
+    gsap.utils.toArray("#root .h-star").forEach((s, i) => {
+      tl.fromTo(s, { opacity: 0.25 }, { opacity: 1, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.15 * i);
+    });
+    tl.fromTo("#h-w1", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+    ["#h-w2", "#h-w3", "#h-w4"].forEach((w, i) => {
+      tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.45 + i * 0.3);
+    });
+    tl.fromTo("#h-eye", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.9);
+    tl.fromTo("#h-tear", { y: 0, opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.5);
+    tl.to("#h-tear", { y: 90, duration: 1.1, ease: "power2.in" }, 1.6);
+    tl.to("#h-tear", { opacity: 0, duration: 0.2 }, 2.5);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

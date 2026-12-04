@@ -1,0 +1,94 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; }
+    #k-bg { position: absolute; inset: 0; background: linear-gradient(180deg, #121a2c 0%, #1f2840 55%, #141a29 100%); }
+    #k-t1 { position: absolute; left: 150px; top: 300px; width: 780px; color: #9aa6c0;
+      font-weight: 700; font-size: 56px; line-height: 1.15; }
+    #k-t2 { position: absolute; left: 150px; top: 380px; width: 780px; color: #eef0ff;
+      font-weight: 800; font-size: 82px; line-height: 1.08; letter-spacing: -0.02em; }
+    #k-t2 em { font-style: normal; color: #ff8a5c; }
+    #k-house { position: absolute; left: 240px; top: 600px; width: 600px; height: 450px; }
+    .k-fig { position: absolute; left: 0; top: 790px; width: 150px; height: 255px; }
+    .k-fig .flip { width: 100%; height: 100%; }
+    .k-fig svg { width: 100%; height: 100%; display: block; }
+    .skin { fill: #c9a58a; } .hair { fill: #2b2b33; } .eye { fill: #2b2b33; }
+    .shirt { fill: #5b6b8c; } .tudung { fill: #8a6f9e; } .baju { fill: #6d5a80; }
+    #k-phone { position: absolute; left: 368px; top: 880px; width: 46px; height: 76px; border-radius: 10px;
+      background: #9fe0ff; box-shadow: 0 0 40px 14px rgba(120, 210, 255, 0.55); }
+    #k-angry { position: absolute; left: 790px; top: 690px; width: 150px; height: 120px; }
+  </style>
+  <div id="root" data-composition-id="kesan" data-width="1080" data-height="1920">
+    <div id="k-bg"></div>
+
+    <div id="k-t1">Masalah bilik tidur…</div>
+    <div id="k-t2">merebak ke<br /><em>seluruh rumah.</em></div>
+
+    <svg id="k-house" viewBox="0 0 400 300" data-layout-allow-overflow>
+      <path id="k-outline" d="M60 296 L60 140 L200 30 L340 140 L340 296 Z" fill="none" stroke="#9aa6c0"
+        stroke-width="7" stroke-linejoin="round" stroke-dasharray="1000" stroke-dashoffset="1000" />
+      <path id="k-crack" d="M200 30 L188 90 L212 150 L190 220 L206 296" fill="none" stroke="#ff8a5c"
+        stroke-width="6" stroke-linejoin="round" stroke-dasharray="400" stroke-dashoffset="400" />
+    </svg>
+
+    <!-- husband: faces left (back to the centre) -->
+    <div class="k-fig" id="k-him"><div class="flip" id="k-him-f">
+      <svg viewBox="0 0 200 340">
+        <path class="shirt" d="M38 340 L38 214 Q38 160 100 160 Q162 160 162 214 L162 340 Z" />
+        <circle class="skin" cx="100" cy="96" r="50" />
+        <path class="skin" d="M146 88 L164 104 L146 112 Z" />
+        <path class="hair" d="M50 98 Q46 42 102 42 Q150 42 150 80 Q124 66 100 70 Q74 74 64 104 Z" />
+        <circle class="eye" cx="128" cy="92" r="5" />
+      </svg>
+    </div></div>
+    <!-- wife: faces right -->
+    <div class="k-fig" id="k-her"><div class="flip" id="k-her-f">
+      <svg viewBox="0 0 200 340">
+        <path class="baju" d="M36 340 L42 226 Q100 250 164 226 L168 340 Z" />
+        <path class="tudung" d="M46 104 Q46 36 106 36 Q164 36 160 104 L178 232 Q100 258 26 232 Z" />
+        <ellipse class="skin" cx="116" cy="104" rx="36" ry="42" />
+        <path class="skin" d="M148 98 L164 112 L148 118 Z" />
+        <circle class="eye" cx="134" cy="98" r="5" />
+      </svg>
+    </div></div>
+
+    <div id="k-phone"></div>
+    <svg id="k-angry" viewBox="0 0 150 120">
+      <path d="M10 60 L30 20 L50 46 L74 6 L92 44 L124 18 L118 58 L144 76 L108 84 L114 114 L80 94 L54 116 L46 86 L8 96 L26 72 Z"
+        fill="#ff8a5c" />
+      <text x="76" y="74" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="40" fill="#1f2840">!!</text>
+    </svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // figure centres: him 470 → 380, her 610 → 700 (left = centre - 75)
+    tl.fromTo("#k-him-f", { scaleX: -1 }, { scaleX: -1, duration: 0.01 }, 0);
+    tl.fromTo("#k-him", { x: 395, opacity: 0 }, { x: 395, opacity: 1, duration: 0.6, ease: "power2.out" }, 0.1);
+    tl.fromTo("#k-her", { x: 535, opacity: 0 }, { x: 535, opacity: 1, duration: 0.6, ease: "power2.out" }, 0.1);
+    tl.fromTo("#k-t1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.0);
+
+    // "Lama-lama dia makin diam. Balik kerja terus main phone."
+    tl.to("#k-him", { x: 355, duration: 0.9, ease: "power2.inOut" }, 2.4);
+    tl.to("#k-her", { x: 575, duration: 0.9, ease: "power2.inOut" }, 2.4);
+    tl.fromTo("#k-phone", { opacity: 0, x: 0 }, { opacity: 1, x: -40, duration: 0.6, ease: "power3.out" }, 2.6);
+
+    // "Saya pula makin mudah marah…"
+    tl.to("#k-him", { x: 325, duration: 0.9, ease: "power2.inOut" }, 4.8);
+    tl.to("#k-phone", { x: -70, duration: 0.9, ease: "power2.inOut" }, 4.8);
+    tl.to("#k-her", { x: 605, duration: 0.9, ease: "power2.inOut" }, 4.8);
+    tl.fromTo("#k-angry", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 5.0);
+    tl.fromTo("#k-angry", { rotation: 0 }, { rotation: 8, duration: 0.08, yoyo: true, repeat: 5, ease: "none" }, 5.35);
+    tl.to("#k-angry", { opacity: 0, duration: 0.2 }, 7.4);
+
+    // "Kami tak bergaduh pasal itu…"
+    tl.to("#k-him", { x: 305, duration: 0.9, ease: "power2.inOut" }, 7.6);
+    tl.to("#k-phone", { x: -90, duration: 0.9, ease: "power2.inOut" }, 7.6);
+    tl.to("#k-her", { x: 625, duration: 0.9, ease: "power2.inOut" }, 7.6);
+
+    // "…tapi semuanya berpunca dari situ." — house draws, then cracks
+    tl.fromTo("#k-t2", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 9.4);
+    tl.fromTo("#k-outline", { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, 9.4);
+    tl.fromTo("#k-crack", { strokeDashoffset: 400 }, { strokeDashoffset: 0, duration: 0.45, ease: "power3.in" }, 10.8);
+    tl.to("#k-bg", { filter: "brightness(0.8)", duration: 0.8, ease: "power2.inOut" }, 11.2);
+    window.__timelines["kesan"] = tl;
+  </script>
+</template>

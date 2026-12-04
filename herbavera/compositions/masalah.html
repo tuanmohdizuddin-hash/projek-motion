@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; }
+    #m-bg { position: absolute; inset: 0; background: radial-gradient(110% 70% at 50% 45%, #1a2350 0%, #0b1024 65%, #05070f 100%); }
+    #m-title { position: absolute; left: 150px; top: 320px; width: 780px; color: #eef0ff;
+      font-weight: 800; font-size: 84px; line-height: 1.12; letter-spacing: -0.02em; }
+    #m-title .line { display: block; }
+    #m-l2 { color: #ff5a7a; }
+    #m-l2 svg { width: 76px; height: 70px; vertical-align: -6px; margin-left: 10px; }
+    #m-bed { position: absolute; left: 250px; top: 640px; width: 580px; height: 350px; }
+    #m-clock { position: absolute; left: 720px; top: 560px; width: 150px; height: 150px; }
+    .m-bubble { position: absolute; padding: 22px 34px; border-radius: 40px; font-family: "Lato", sans-serif;
+      font-weight: 700; font-size: 40px; color: #0b1024; background: #eef0ff; }
+    #m-b1 { left: 160px; top: 590px; border-bottom-left-radius: 8px; }
+    #m-b2 { left: 560px; top: 760px; border-bottom-right-radius: 8px; background: #ffd1db; }
+    #m-heart { position: absolute; left: 360px; top: 620px; width: 360px; height: 330px; }
+  </style>
+  <div id="root" data-composition-id="masalah" data-width="1080" data-height="1920">
+    <div id="m-bg"></div>
+
+    <h2 id="m-title">
+      <span class="line" id="m-l1">Baru nak mula…</span>
+      <span class="line" id="m-l2">dah habis<svg viewBox="0 0 200 180">
+          <path d="M100 170 C40 120 0 90 0 50 C0 20 25 0 52 0 C75 0 92 14 100 30 L88 60 L108 88 L90 118 L104 145 Z" fill="#ff5a7a" />
+          <path d="M100 30 C108 14 125 0 148 0 C175 0 200 20 200 50 C200 90 160 120 100 170 L104 145 L90 118 L108 88 L88 60 Z" fill="#ff5a7a" transform="translate(10 6) rotate(8 100 170)" />
+        </svg></span>
+    </h2>
+
+    <svg id="m-bed" viewBox="0 0 400 240">
+      <rect x="20" y="40" width="40" height="170" rx="10" fill="#3a4680" />
+      <rect x="56" y="120" width="330" height="70" rx="16" fill="#cfd6ff" />
+      <rect x="70" y="96" width="90" height="40" rx="18" fill="#ffffff" />
+      <path d="M170 118 Q260 96 386 124 L386 176 L170 176 Z" fill="#5263b8" />
+      <rect x="56" y="186" width="330" height="22" rx="8" fill="#3a4680" />
+      <rect x="66" y="206" width="16" height="26" fill="#3a4680" />
+      <rect x="360" y="206" width="16" height="26" fill="#3a4680" />
+    </svg>
+
+    <svg id="m-clock" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="54" fill="#eef0ff" stroke="#3a4680" stroke-width="8" />
+      <g stroke="#3a4680" stroke-width="5" stroke-linecap="round">
+        <path d="M60 14 L60 24 M106 60 L96 60 M60 106 L60 96 M14 60 L24 60" />
+        <path d="M60 60 L60 32" />
+        <path d="M60 60 L80 70" />
+      </g>
+      <path id="m-sec" d="M60 66 L60 20" stroke="#ff5a7a" stroke-width="3" stroke-linecap="round" />
+      <circle cx="60" cy="60" r="5" fill="#ff5a7a" />
+    </svg>
+
+    <div id="m-b1" class="m-bubble">Maaf, sayang…</div>
+    <div id="m-b2" class="m-bubble">Tak apa, bang.</div>
+
+    <svg id="m-heart" viewBox="-20 -20 240 220" data-layout-allow-overflow>
+      <path id="m-hl" d="M100 170 C40 120 0 90 0 50 C0 20 25 0 52 0 C75 0 92 14 100 30 L88 60 L108 88 L90 118 L104 145 Z" fill="#ff5a7a" />
+      <path id="m-hr" d="M100 30 C108 14 125 0 148 0 C175 0 200 20 200 50 C200 90 160 120 100 170 L104 145 L90 118 L108 88 L88 60 Z" fill="#ff5a7a" />
+    </svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#m-bed", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 0.1);
+    tl.fromTo("#m-clock", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 0.6);
+    // second hand ticks once a second, the whole scene
+    tl.fromTo("#m-sec", { rotation: 0 }, { rotation: 66, duration: 11, ease: "steps(11)", svgOrigin: "60 60" }, 1);
+    tl.fromTo("#m-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.6);
+    tl.fromTo("#m-l2", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out", transformOrigin: "0% 50%" }, 3.8);
+    tl.fromTo("#m-b1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 4.6);
+    tl.fromTo("#m-b2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 5.6);
+    tl.to(["#m-b1", "#m-b2"], { opacity: 0, filter: "blur(6px)", duration: 0.2 }, 6.8);
+    tl.to("#m-bed", { opacity: 0.18, duration: 0.5, ease: "power2.inOut" }, 6.8);
+    tl.fromTo("#m-heart", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, 7.05);
+    // "Tapi dalam hati… dua-dua kecewa." — the heart cracks apart
+    tl.fromTo("#m-hl", { x: 0, rotation: 0 }, { x: -34, rotation: -14, duration: 0.5, ease: "power3.out", svgOrigin: "100 170" }, 9.4);
+    tl.fromTo("#m-hr", { x: 0, rotation: 0 }, { x: 34, rotation: 14, duration: 0.5, ease: "power3.out", svgOrigin: "100 170" }, 9.4);
+    tl.to(["#m-hl", "#m-hr"], { fill: "#8d5266", duration: 1.2, ease: "power2.inOut" }, 9.9);
+    window.__timelines["masalah"] = tl;
+  </script>
+</template>

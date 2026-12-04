@@ -1,0 +1,90 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; }
+    #c-under { position: absolute; inset: 0; background: #ffc2b8; }
+    #c-bg { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 40%, #1c6b45 0%, var(--brand-green, #0f3d2a) 60%, #06180f 100%); }
+    #c-glow { position: absolute; left: 240px; top: 460px; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(50% 50% at 50% 50%, rgba(242, 193, 78, 0.45) 0%, rgba(242, 193, 78, 0) 70%); }
+    #c-brand { position: absolute; left: 150px; top: 318px; width: 780px; text-align: center; color: var(--brand-gold, #f2c14e);
+      font-weight: 800; font-size: 86px; letter-spacing: 0.06em; line-height: 1.1; }
+    #c-brand .ch { display: inline-block; }
+    #c-brand svg { width: 70px; height: 70px; vertical-align: 4px; margin-left: 6px; }
+    #c-tag { position: absolute; left: 170px; top: 432px; width: 740px; text-align: center; color: #f4fff7;
+      font-family: "Lato", sans-serif; font-weight: 700; font-size: 42px; line-height: 1.25; }
+    #c-bottle { position: absolute; left: 395px; top: 545px; width: 290px; height: 380px; }
+    .c-spark { position: absolute; width: 56px; height: 56px; }
+    #c-btn { position: absolute; left: 200px; top: 948px; width: 500px; height: 104px; border-radius: 60px;
+      background: var(--brand-gold, #f2c14e); color: #0f3d2a; font-weight: 800; font-size: 50px;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 0 rgba(242, 193, 78, 0.6); }
+    #c-link { position: absolute; left: 130px; top: 1068px; width: 640px; text-align: center; color: #f4fff7;
+      font-family: "Lato", sans-serif; font-weight: 700; font-size: 32px; }
+    #c-link svg { width: 40px; height: 30px; vertical-align: -4px; margin-right: 10px; }
+    #c-stock { position: absolute; left: 650px; top: 600px; padding: 12px 22px; border-radius: 14px;
+      background: #e8416a; color: #fff; font-weight: 800; font-size: 34px; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="c-under"></div>
+    <div id="c-bg"></div>
+    <div id="c-glow"></div>
+
+    <div id="c-brand"><span class="ch" data-var-text="brand">HERBAVERA</span><svg viewBox="0 0 60 60" id="c-leaf"><path d="M8 52 Q6 8 52 8 Q54 52 8 52Z" fill="#8fe39a" /><path d="M10 50 L44 16" stroke="#0f3d2a" stroke-width="4" /></svg></div>
+    <div id="c-tag" data-var-text="tagline">Sokong keyakinan suami, eratkan rumah tangga</div>
+
+    <!-- placeholder product: swap for the real product photo in assets/ -->
+    <svg id="c-bottle" viewBox="0 0 300 400">
+      <defs>
+        <clipPath id="c-clip"><path d="M100 60 L200 60 L200 100 Q262 116 262 176 L262 360 Q262 396 226 396 L74 396 Q38 396 38 360 L38 176 Q38 116 100 100 Z" /></clipPath>
+        <linearGradient id="c-glass" x1="0" x2="1"><stop offset="0" stop-color="#2d8a5a" /><stop offset="0.5" stop-color="#3fae73" /><stop offset="1" stop-color="#1f6b44" /></linearGradient>
+      </defs>
+      <rect x="92" y="6" width="116" height="60" rx="12" fill="#f2c14e" />
+      <rect x="92" y="54" width="116" height="10" fill="#c99a2e" />
+      <path d="M100 60 L200 60 L200 100 Q262 116 262 176 L262 360 Q262 396 226 396 L74 396 Q38 396 38 360 L38 176 Q38 116 100 100 Z" fill="url(#c-glass)" />
+      <rect x="54" y="190" width="192" height="150" rx="16" fill="#fdf8ea" />
+      <path d="M126 212 Q124 186 156 184 Q158 212 126 212Z" fill="#3fae73" />
+      <text x="150" y="256" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="30" fill="#0f3d2a">HERBAVERA</text>
+      <rect x="110" y="304" width="80" height="4" rx="2" fill="#f2c14e" />
+      <g clip-path="url(#c-clip)"><rect id="c-shine" x="-120" y="40" width="60" height="400" fill="#ffffff" opacity="0.35" transform="skewX(-20)" /></g>
+    </svg>
+
+    <svg class="c-spark" id="c-s1" style="left:330px;top:560px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#f2c14e" /></svg>
+    <svg class="c-spark" id="c-s2" style="left:690px;top:760px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#fff4c8" /></svg>
+    <svg class="c-spark" id="c-s3" style="left:300px;top:840px;width:40px;height:40px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#fff4c8" /></svg>
+    <svg class="c-spark" id="c-s4" style="left:700px;top:560px;width:36px;height:36px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#f2c14e" /></svg>
+
+    <div id="c-btn"><span data-var-text="cta">Klik Sekarang</span></div>
+    <div id="c-link"><svg viewBox="0 0 40 30"><path d="M2 15 L30 15 M20 4 L32 15 L20 26" fill="none" stroke="#f2c14e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>Klik link di bio / WhatsApp sekarang</div>
+    <div id="c-stock">Stok terhad!</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // iris of brand green opens over the last scene's pink
+    tl.fromTo("#c-bg", { clipPath: "circle(0% at 50% 45%)" }, { clipPath: "circle(120% at 50% 45%)", duration: 0.7, ease: "power3.in" }, 0);
+    tl.fromTo("#c-glow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.0, ease: "expo.out" }, 0.4);
+    tl.fromTo("#c-bottle", { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out" }, 0.4);
+    tl.fromTo("#c-brand", { opacity: 0, scale: 1.25, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0.8);
+    tl.fromTo("#c-leaf", { rotation: -40, scale: 0 }, { rotation: 0, scale: 1, duration: 0.5, ease: "back.out(2)" }, 1.2);
+    tl.fromTo("#c-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 1.6);
+
+    // sparkle + shine sweeps on the product
+    [["#c-s1", 2.2], ["#c-s2", 2.4], ["#c-s3", 2.6], ["#c-s4", 2.8], ["#c-s1", 6.0], ["#c-s2", 6.2], ["#c-s3", 9.0], ["#c-s4", 9.2]].forEach(([s, t]) => {
+      tl.fromTo(s, { opacity: 0, scale: 0, rotation: 0 }, { opacity: 1, scale: 1, rotation: 90, duration: 0.35, ease: "back.out(2)" }, t);
+      tl.to(s, { opacity: 0, scale: 0.4, duration: 0.3, ease: "power2.in" }, t + 0.9);
+    });
+    tl.set("#c-shine", { attr: { x: -120 } }, 0);
+    [2.3, 6.0, 9.4].forEach((t) => {
+      tl.set("#c-shine", { attr: { x: -120 } }, t);
+      tl.to("#c-shine", { attr: { x: 420 }, duration: 0.8, ease: "power2.inOut" }, t);
+    });
+
+    // CTA button lands, then pulses (finite)
+    tl.fromTo("#c-btn", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 2.8);
+    tl.to("#c-btn", { scale: 1.07, boxShadow: "0 0 0 26px rgba(242,193,78,0)", duration: 0.45, yoyo: true, repeat: 17, ease: "sine.inOut" }, 3.4);
+    tl.fromTo("#c-link", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 3.6);
+    tl.fromTo("#c-link svg", { x: 0 }, { x: 10, duration: 0.3, yoyo: true, repeat: 11, ease: "sine.inOut" }, 4.2);
+
+    // "stok terhad!"
+    tl.fromTo("#c-stock", { opacity: 0, scale: 2.2, rotation: -24 }, { opacity: 1, scale: 1, rotation: -10, duration: 0.35, ease: "power4.in" }, 9.5);
+    tl.to("#c-bottle", { x: 6, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 9.85);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>
