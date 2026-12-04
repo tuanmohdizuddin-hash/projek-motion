@@ -1,0 +1,13 @@
+{
+  "name": "projek-motion",
+  "private": true,
+  "description": "Projek video motion graphics dengan HyperFrames (HTML -> MP4)",
+  "scripts": {
+    "doctor": "hyperframes doctor",
+    "skills:update": "hyperframes update --yes"
+  },
+  "devDependencies": {
+    "hyperframes": "^0.10.15"
+  },
+  "engines": { "node": ">=22.19" }
+}
